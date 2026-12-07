@@ -7,9 +7,9 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     app_name: str = "Enterprise IT Support Agentic RAG Copilot"
     app_env: str = "development"
-    openai_api_key: str = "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"
-    tavily_api_key: str = "tvly-ukSLD-ch6hWYckgJkixZNr3eD6DYoLa2bNq642SZ3zieMLAI"
-    pinecone_api_key: str = "pcsk_5h9sh_FyJcvAJjTnwBng7kK86PpNajJPd1tXPzQ9gyUC62iuvzBQUAMjbRPw14wk63nJx"
+    openai_api_key: str = ""
+    tavily_api_key: str = ""
+    pinecone_api_key: str = ""
     pinecone_index_name: str = "fde-it-support-rag"
     pinecone_namespace: str = "company-it-kb"
     embedding_model: str = "text-embedding-3-small"
