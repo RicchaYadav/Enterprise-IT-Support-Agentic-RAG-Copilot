@@ -63,3 +63,18 @@ async def ingest(file: UploadFile = File(...), x_admin_key: str = Header(default
     chunks = chunk_documents(docs)
     ids = add_documents(chunks)
     return {"message": "Document indexed", "file": dest.name, "chunks": len(chunks), "ids_created": len(ids)}
+
+@router.get("/debug-kb")
+def debug_kb(key: str = ""):
+    if key != settings.admin_api_key:
+        raise HTTPException(status_code=401, detail="Invalid key")
+    try:
+        from pinecone import Pinecone
+        pc = Pinecone(api_key=settings.pinecone_api_key)
+        names = pc.list_indexes().names()
+        info = {"index": settings.pinecone_index_name, "namespace": repr(settings.pinecone_namespace), "visible_indexes": names}
+        if settings.pinecone_index_name in names:
+            info["stats"] = pc.Index(settings.pinecone_index_name).describe_index_stats().to_dict()
+        return info
+    except Exception as exc:
+        return {"error": str(exc)}
